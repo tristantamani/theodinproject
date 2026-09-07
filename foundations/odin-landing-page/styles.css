@@ -31,9 +31,12 @@ a {
 .header,
 .hero,
 .info,
-.quote {
+.quote,
+.action {
   padding: 12px 200px;
 }
+
+/* header */
 
 .header-content {
   display: flex;
@@ -52,6 +55,8 @@ a {
   font-weight: bold;
 }
 
+/* hero */
+
 .hero-content {
   display: flex;
   padding: 100px 0;
@@ -69,7 +74,7 @@ a {
   color: #E5E7EB;
 }
 
-.button button {
+.hero-button button {
   width: 96px;
   height: 28px;
   background-color: #3882F6;
@@ -79,23 +84,25 @@ a {
   border-radius: 4px;
 }
 
-.left-side {
+.hero-left {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.right-side {
+.hero-right {
   flex: 1;
   display: flex;
   justify-content: center;
 }
 
-.right-side img {
+.hero-right img {
   width: 100%;
   height: auto;
 }
+
+/* info */
 
 .info {
   display: flex;
@@ -135,6 +142,8 @@ a {
   width: 148px;
 }
 
+/* quote */
+
 .quote {
   background-color: #E5E7EB;
   color: #1F2937;
@@ -160,9 +169,42 @@ a {
   justify-content: flex-end;
 }
 
+/* call to action */
+
 .action {
-  background-color: #3882F6;
+  display: flex;
 }
+
+.action-content {
+  background-color: #3882F6;
+  color: #F9FAF8;
+  width: 100%;
+  border-radius: 4px;
+  margin: 48px 0;
+  padding: 36px 96px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.action-heading {
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.action-right {
+  display: flex;
+  align-items: center;
+}
+
+.action-button button {
+  color: #F9FAF8;
+  border: 2px solid #F9FAF8;
+  border-radius: 4px;
+  background-color: transparent;
+  padding: 4px 24px;
+}
+
+/* footer */
 
 .footer {
   color: #F9FAF8;
