@@ -33,7 +33,7 @@ a {
 .info,
 .quote,
 .action {
-  padding: 12px 200px;
+  padding: 12px 240px;
 }
 
 /* header */
@@ -208,4 +208,11 @@ a {
 
 .footer {
   color: #F9FAF8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-text {
+  padding: 24px 0;
 }
