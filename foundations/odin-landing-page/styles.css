@@ -93,8 +93,6 @@ a {
 
 .hero-right {
   flex: 1;
-  display: flex;
-  justify-content: center;
 }
 
 .hero-right img {
@@ -124,10 +122,6 @@ a {
 }
 
 .info-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
   padding: 24px;
 }
 
@@ -139,6 +133,7 @@ a {
 }
 
 .info-text {
+  margin: 8px auto;
   width: 148px;
 }
 
@@ -161,6 +156,7 @@ a {
   font-size: 36px;
   font-weight: 300;
   font-style: italic;
+  margin-bottom: 8px;
 }
 
 .quote-author {
@@ -192,8 +188,7 @@ a {
 }
 
 .action-right {
-  display: flex;
-  align-items: center;
+  margin: auto 0;
 }
 
 .action-button button {
