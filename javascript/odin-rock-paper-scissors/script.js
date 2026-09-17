@@ -55,19 +55,6 @@ function playGame() {
         }
     }
 
-    // Set a counter and loop the game 5 times
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
-
-        if (humanSelection === null){
-            i += 5;
-            console.log("The game is cancelled!\nRefresh the page to play again.");
-        } else {
-            playRound(humanSelection, computerSelection);
-        }
-    }
-
     // Compare user and computer score and declare the winner or tie
     if (humanScore > computerScore) {
         console.log("Your total score is " + humanScore + ".\nThe computer's score is " + computerScore + ".\nYou are the winner!");
