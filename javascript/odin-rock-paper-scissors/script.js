@@ -16,37 +16,26 @@ function playRound(event) {
     const result = document.querySelector("#result")
     const text = document.createElement("p");
 
-    if (humanChoice === "rock") {
-        if (computerChoice === "paper") {
-            computerScore += 1;
-            text.textContent = "Computer picked " + computerChoice + "!\nYou lose! Paper beats rock.";
-        } else if (computerChoice === "scissors") {
-            humanScore += 1;
-            return text.textContent = "Computer picked " + computerChoice + "!\nYou win! Rock beats scissors.";
-        } else {
-            return text.textContent = "Computer picked " + computerChoice + "!\nNo one wins, it's a tie!";
-        }
-    } else if (humanChoice === "paper") {
-        if (computerChoice === "scissors") {
-            computerScore += 1;
-            return console.log("Computer picked " + computerChoice + "!\nYou lose! Scissors beats paper.");
-        } else if (computerChoice === "rock") {
-            humanScore += 1;
-            return console.log("Computer picked " + computerChoice + "!\nYou win! Paper beats rock.");
-        } else {
-            return console.log("Computer picked " + computerChoice + "!\nNo one wins, it's a tie!");
-        }
-    } else if (humanChoice === "scissors") {
-        if (computerChoice === "rock") {
-            computerScore += 1;
-            return console.log("Computer picked " + computerChoice + "!\nYou lose! Rock beats scissors.");
-        } else if (computerChoice === "paper") {
-            humanScore += 1;
-            return console.log("Computer picked " + computerChoice + "!\nYou win! Scissors beats paper.");
-        } else {
-            return console.log("Computer picked " + computerChoice + "!\nNo one wins, it's a tie!");
-        }
+    if (humanChoice === "rock" && computerChoice === "paper" ||
+        humanChoice === "paper" && computerChoice === "scissors" ||
+        humanChoice === "scissors" && computerChoice === "rock"
+    ) {
+        computerScore += 1;
+        text.textContent = "Computer picked " + computerChoice +
+            "!\nYou lose! " + computerChoice + " beats " + humanChoice + ".";
+    } else if (humanChoice === "rock" && computerChoice === "scissors" ||
+        humanChoice === "paper" && computerChoice === "rock" ||
+        humanChoice === "scissors" && computerChoice === "paper"
+    ) {
+        humanScore += 1;
+        text.textContent = "Computer picked " + computerChoice +
+            "!\nYou win! " + humanChoice + " beats " + computerChoice + ".";
+    } else {
+        text.textContent = "Computer picked " + computerChoice +
+            "!\nNo one wins, it's a tie!";
     }
+
+    return result.appendChild(text);
 }
 
 if (humanScore > computerScore) {
