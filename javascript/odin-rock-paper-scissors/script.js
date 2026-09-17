@@ -13,15 +13,18 @@ function playRound(event) {
     let humanChoice = event.target.id;
     let computerChoice = getComputerChoice();
 
+    const result = document.querySelector("#result")
+    const text = document.createElement("p");
+
     if (humanChoice === "rock") {
         if (computerChoice === "paper") {
             computerScore += 1;
-            return console.log("Computer picked " + computerChoice + "!\nYou lose! Paper beats rock.");
+            text.textContent = "Computer picked " + computerChoice + "!\nYou lose! Paper beats rock.";
         } else if (computerChoice === "scissors") {
             humanScore += 1;
-            return console.log("Computer picked " + computerChoice + "!\nYou win! Rock beats scissors.");
+            return text.textContent = "Computer picked " + computerChoice + "!\nYou win! Rock beats scissors.";
         } else {
-            return console.log("Computer picked " + computerChoice + "!\nNo one wins, it's a tie!");
+            return text.textContent = "Computer picked " + computerChoice + "!\nNo one wins, it's a tie!";
         }
     } else if (humanChoice === "paper") {
         if (computerChoice === "scissors") {
