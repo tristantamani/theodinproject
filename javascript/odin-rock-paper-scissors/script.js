@@ -16,34 +16,39 @@ function playRound(event) {
     const result = document.querySelector("#result")
     const text = document.createElement("p");
 
-    if (humanChoice === "rock" && computerChoice === "paper" ||
-        humanChoice === "paper" && computerChoice === "scissors" ||
-        humanChoice === "scissors" && computerChoice === "rock"
-    ) {
-        computerScore += 1;
-        text.textContent = "Computer picked " + computerChoice +
-            "!\nYou lose! " + computerChoice + " beats " + humanChoice + ".";
-    } else if (humanChoice === "rock" && computerChoice === "scissors" ||
-        humanChoice === "paper" && computerChoice === "rock" ||
-        humanChoice === "scissors" && computerChoice === "paper"
-    ) {
-        humanScore += 1;
-        text.textContent = "Computer picked " + computerChoice +
-            "!\nYou win! " + humanChoice + " beats " + computerChoice + ".";
+    if (humanScore < 5 && computerScore < 5) {
+        if (humanChoice === "rock" && computerChoice === "paper" ||
+            humanChoice === "paper" && computerChoice === "scissors" ||
+            humanChoice === "scissors" && computerChoice === "rock"
+        ) {
+            computerScore += 1;
+            text.textContent = "Computer picked " + computerChoice +
+                "!\nYou lose! " + computerChoice + " beats " + humanChoice + ".";
+        } else if (humanChoice === "rock" && computerChoice === "scissors" ||
+            humanChoice === "paper" && computerChoice === "rock" ||
+            humanChoice === "scissors" && computerChoice === "paper"
+        ) {
+            humanScore += 1;
+            text.textContent = "Computer picked " + computerChoice +
+                "!\nYou win! " + humanChoice + " beats " + computerChoice + ".";
+        } else {
+            text.textContent = "Computer picked " + computerChoice +
+                "!\nNo one wins, it's a tie!";
+        }
     } else {
-        text.textContent = "Computer picked " + computerChoice +
-            "!\nNo one wins, it's a tie!";
+        if (humanScore > computerScore) {
+            text.textContent = "Your total score is " + humanScore +
+                ".\nThe computer's score is " + computerScore + ".\nYou are the winner!";
+        } else if (humanScore < computerScore) {
+            text.textContent = "Your total score is " + humanScore +
+                ".\nThe computer's score is " + computerScore + ".\nYou are the loser!";
+        } else {
+            text.textContent = "Your total score is " + humanScore +
+                ".\nThe computer's score is " + computerScore + ".\nIt's a tie!";
+        }
     }
 
-    return result.appendChild(text);
-}
-
-if (humanScore > computerScore) {
-    console.log("Your total score is " + humanScore + ".\nThe computer's score is " + computerScore + ".\nYou are the winner!");
-} else if (humanScore < computerScore) {
-    console.log("Your total score is " + humanScore + ".\nThe computer's score is " + computerScore + ".\nYou are the loser!");
-} else {
-    console.log("Your total score is " + humanScore + ".\nThe computer's score is " + computerScore + ".\nIt's a tie!");
+    result.appendChild(text);
 }
 
 const rockButton = document.querySelector("#rock");
