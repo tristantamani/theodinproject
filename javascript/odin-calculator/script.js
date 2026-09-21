@@ -13,3 +13,7 @@ function multiplyNumbers(first, second) {
 function divideNumbers(first, second) {
     return first / second;
 }
+
+let firstNumber = 0;
+let operator = "";
+let secondNumber = 0;
