@@ -48,7 +48,7 @@ function filterInput(event) {
     if (button.className === "operation") {
         operatorPressed = true;
 
-        if (!previousNumber) { // suspected issue
+        if (!previousNumber) {
             operator = button.value;
             previousNumber = screen.textContent;
         } else {
@@ -60,17 +60,29 @@ function filterInput(event) {
 
     if (button.className === "number") {
         if (operatorPressed) {
-            screen.textContent = ""
+            clearAllNumbers();
             operatorPressed = false;
         }
         screen.textContent += button.textContent;
     }
 }
 
+function clearNumbers() {
+    screen.textContent = screen.textContent.slice(0, -1);
+}
+
+function clearAllNumbers() {
+    screen.textContent = ""
+}
+
 let screen = document.querySelector(".screen");
 let buttons = document.querySelectorAll("button");
 let clear = document.querySelector("#clear")
+let allClear = document.querySelector("#all-clear")
 
 for (const button of buttons) {
     button.addEventListener("click", filterInput);
 }
+
+clear.addEventListener("click", clearNumbers);
+allClear.addEventListener("click", clearAllNumbers);
