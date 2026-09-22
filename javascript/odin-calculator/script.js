@@ -60,12 +60,12 @@ function filterInput(event) {
 
     if (button.className === "number") {
         if (operatorPressed) {
-            clearAllNumbers();
+            clearScreen();
             operatorPressed = false;
         }
 
         if (screen.textContent === "0") {
-            clearNumbers();
+            screen.textContent = screen.textContent.slice(0, -1);
             screen.textContent += button.textContent;
         } else {
             screen.textContent += button.textContent;
@@ -73,11 +73,21 @@ function filterInput(event) {
     }
 }
 
-function clearNumbers() {
-    screen.textContent = screen.textContent.slice(0, -1);
+function allClearNumbers() {
+    clearScreen();
+    previousNumber = 0;
+    operator = "";
+    nextNumber = 0;
 }
 
-function clearAllNumbers() {
+function clearNumbers() {
+    screen.textContent = screen.textContent.slice(0, -1);
+    if (!screen.textContent) {
+        allClearNumbers();
+    }
+}
+
+function clearScreen() {
     screen.textContent = "0"
 }
 
@@ -91,4 +101,4 @@ for (const button of buttons) {
 }
 
 clear.addEventListener("click", clearNumbers);
-allClear.addEventListener("click", clearAllNumbers);
+allClear.addEventListener("click", allClearNumbers);
