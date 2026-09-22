@@ -63,7 +63,13 @@ function filterInput(event) {
             clearAllNumbers();
             operatorPressed = false;
         }
-        screen.textContent += button.textContent;
+
+        if (screen.textContent === "0") {
+            clearNumbers();
+            screen.textContent += button.textContent;
+        } else {
+            screen.textContent += button.textContent;
+        }
     }
 }
 
@@ -72,7 +78,7 @@ function clearNumbers() {
 }
 
 function clearAllNumbers() {
-    screen.textContent = ""
+    screen.textContent = "0"
 }
 
 let screen = document.querySelector(".screen");
