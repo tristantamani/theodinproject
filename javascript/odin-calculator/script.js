@@ -17,9 +17,13 @@ function multiplyNumbers(first, second) {
 }
 
 function divideNumbers(first, second) {
-    let quotient = +first / +second;
-    screen.textContent = sum;
-    return quotient;
+    if (second == 0) {
+        screen.textContent = "ERROR";
+    } else {
+        let quotient = +first / +second;
+        screen.textContent = sum;
+        return quotient;
+    }
 }
 
 let previousNumber = 0;
