@@ -1,20 +1,24 @@
 function addNumbers(first, second) {
     let sum = +first + +second;
+    screen.textContent = sum;
     return sum;
 }
 
 function subtractNumbers(first, second) {
     let difference = +first - +second;
+    screen.textContent = difference;
     return difference;
 }
 
 function multiplyNumbers(first, second) {
     let product = +first * +second;
+    screen.textContent = product;
     return product;
 }
 
 function divideNumbers(first, second) {
     let quotient = +first / +second;
+    screen.textContent = sum;
     return quotient;
 }
 
@@ -40,6 +44,19 @@ function operate(operator, first, second) {
 
 function filterInput(event) {
     let button = event.target;
+
+    if (button.className === "operation") {
+        operatorPressed = true;
+
+        if (!previousNumber) { // suspected issue
+            operator = button.value;
+            previousNumber = screen.textContent;
+        } else {
+            nextNumber = screen.textContent;
+            previousNumber = operate(operator, previousNumber, nextNumber);
+            operator = button.value;
+        }
+    };
 
     if (button.className === "number") {
         if (operatorPressed) {
