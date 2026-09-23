@@ -72,14 +72,21 @@ function getOperationInput(operation) {
         }
     } else {
         lastOperator = operator;
+        if (!nextNumber && screen.textContent == previousNumber) {
+            operator = button.value;
+            nextNumber = 0;
+        } else {
+            nextNumber = screen.textContent;
+            previousNumber = operate(operator, previousNumber, nextNumber);
+            nextNumber = 0;
+        }
     }
 }
 
-function calculateInput(operation) {
-    let button = operation;
+function calculateInput() {
     equalsPressed = true;
 
-    if (!nextNumber && equalsPressed) {
+    if (!nextNumber && !operatorPressed) {
         nextNumber = screen.textContent;
         previousNumber = operate(operator, previousNumber, nextNumber);
     } else {
@@ -119,7 +126,7 @@ function filterInput(event) {
             getOperationInput(button);
             break;
         case "equals":
-            calculateInput(button);
+            calculateInput();
             break;
         case "number":
             getNumberInput(button);
