@@ -105,6 +105,33 @@ function filterInput(event) {
             screen.textContent += button.textContent;
         }
     }
+
+    if (Number.isInteger(+key)) {
+        if (operatorPressed) {
+            clearScreen();
+            operatorPressed = false;
+        }
+
+        if (screen.textContent === "0") {
+            screen.textContent = screen.textContent.slice(0, -1);
+            screen.textContent += key;
+        } else {
+            screen.textContent += key;
+        }
+    } else if (key === "Backspace") {
+        clearNumbers();
+    } else if (operations.includes(key)) {
+        operatorPressed = true;
+
+        if (!previousNumber) {
+            operator = key;
+            previousNumber = screen.textContent;
+        } else {
+            nextNumber = screen.textContent;
+            previousNumber = operate(operator, previousNumber, nextNumber);
+            operator = key;
+        }
+    }
 }
 
 function allClearNumbers() {
