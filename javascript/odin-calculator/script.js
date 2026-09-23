@@ -47,64 +47,86 @@ function operate(operator, first, second) {
     };
 }
 
+function getOperationInput(operation) {
+    let button = operation
+    operatorPressed = true;
+
+    if (button.value !== lastOperator) {
+        lastOperator = button.value;
+
+        if (!previousNumber) {
+            operator = button.value;
+            previousNumber = screen.textContent;
+        } else {
+            if (equalsPressed) {
+                operator = button.value;
+                equalsPressed = false;
+            } else if (!nextNumber && screen.textContent == previousNumber) {
+                operator = button.value;
+                nextNumber = 0;
+            } else {
+                nextNumber = screen.textContent;
+                previousNumber = operate(operator, previousNumber, nextNumber);
+                nextNumber = 0;
+            }
+        }
+    } else {
+        lastOperator = operator;
+    }
+}
+
+function calculateInput(operation) {
+    let button = operation;
+    equalsPressed = true;
+
+    if (!nextNumber && equalsPressed) {
+        nextNumber = screen.textContent;
+        previousNumber = operate(operator, previousNumber, nextNumber);
+    } else {
+        previousNumber = operate(operator, previousNumber, nextNumber);
+    }
+}
+
+function getNumberInput(number) {
+    let button = number;
+    if (operatorPressed) {
+        clearScreen();
+        operatorPressed = false;
+    }
+
+    if (screen.textContent === "0") {
+        screen.textContent = screen.textContent.slice(0, -1);
+        screen.textContent += button.textContent;
+    } else {
+        screen.textContent += button.textContent;
+    }
+}
+
+function getDecimalPointInput(input) {
+    let button = input;
+    if (!screen.textContent.includes(".")) {
+        screen.textContent += button.textContent;
+    }
+}
+
 function filterInput(event) {
     let button = event.target;
     let key = event.key;
     let operations = "+-*/";
 
-    if (button.className === "operation") {
-        operatorPressed = true;
-
-        if (button.value !== lastOperator) {
-            lastOperator = button.value;
-
-            if (!previousNumber) {
-                operator = button.value;
-                previousNumber = screen.textContent;
-            } else if (button.value === "=") {
-                equalsPressed = true;
-
-                if (!nextNumber && equalsPressed) {
-                    nextNumber = screen.textContent;
-                    previousNumber = operate(operator, previousNumber, nextNumber);
-                } else {
-                    nextNumber = screen.textContent;
-                    previousNumber = operate(operator, previousNumber, nextNumber);
-                }
-            } else {
-                if (equalsPressed) {
-                    operator = button.value;
-                    equalsPressed = false;
-                } else if (!nextNumber && screen.textContent == previousNumber) {
-                    operator = button.value;
-                    nextNumber = 0;
-                } else {
-                    nextNumber = screen.textContent;
-                    previousNumber = operate(operator, previousNumber, nextNumber);
-                    nextNumber = 0;
-                }
-            }
-        } else {
-            lastOperator = operator;
-        }
-    };
-
-    if (button.className === "number") {
-        if (operatorPressed) {
-            clearScreen();
-            operatorPressed = false;
-        }
-
-        if (screen.textContent === "0") {
-            screen.textContent = screen.textContent.slice(0, -1);
-            screen.textContent += button.textContent;
-        } else {
-            screen.textContent += button.textContent;
-        }
-    } else if (button.className === "decimal-point") {
-        if (!screen.textContent.includes(".")) {
-            screen.textContent += button.textContent;
-        }
+    switch (button.className) {
+        case "operation":
+            getOperationInput(button);
+            break;
+        case "equals":
+            calculateInput(button);
+            break;
+        case "number":
+            getNumberInput(button);
+            break;
+        case "decimal-point":
+            getDecimalPointInput(button);
+            break;
     }
 
     if (Number.isInteger(+key)) {
