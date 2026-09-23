@@ -18,7 +18,10 @@ button {
     display: flex;
     flex-direction: column;
     width: 408px;
-    margin: auto;
+    margin: 40px auto;
+    padding: 20px;
+    border: 4px solid white;
+    border-radius: 30px;
 }
 
 .screen-container {
@@ -44,7 +47,7 @@ button {
     padding: 4px;
 }
 
-.operation {
+.operation, .equals {
     background-color: #FF9300;
 }
 
