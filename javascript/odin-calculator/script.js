@@ -74,6 +74,10 @@ function filterInput(event) {
         } else {
             screen.textContent += button.textContent;
         }
+    } else if (button.className === "decimal-point") {
+        if (!screen.textContent.includes(".")) {
+            screen.textContent += button.textContent;
+        }
     }
 }
 
