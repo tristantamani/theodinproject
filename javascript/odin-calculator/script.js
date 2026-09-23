@@ -68,19 +68,20 @@ function filterInput(event) {
                     nextNumber = screen.textContent;
                     previousNumber = operate(operator, previousNumber, nextNumber);
                 } else {
-                    console.log(`beforeoperate: PREV: ${previousNumber}, OP: ${operator}, NEXT: ${nextNumber}`);
                     nextNumber = screen.textContent;
                     previousNumber = operate(operator, previousNumber, nextNumber);
-                    console.log(`afteroperate: PREV: ${previousNumber}, OP: ${operator}, NEXT: ${nextNumber}`);
                 }
             } else {
                 if (equalsPressed) {
                     operator = button.value;
                     equalsPressed = false;
+                } else if (!nextNumber && screen.textContent == previousNumber) {
+                    operator = button.value;
+                    nextNumber = 0;
                 } else {
                     nextNumber = screen.textContent;
                     previousNumber = operate(operator, previousNumber, nextNumber);
-                    operator = button.value;
+                    nextNumber = 0;
                 }
             }
         } else {
