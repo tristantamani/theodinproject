@@ -129,6 +129,14 @@ function getDecimalPointInput(input) {
     }
 }
 
+function toggleSign() {
+    if (screen.textContent.includes("-")) {
+        screen.textContent = screen.textContent.slice(1);
+    } else {
+        screen.textContent = "-" + screen.textContent.slice(0);
+    }
+}
+
 function filterInput(e) {
     let button = e.target;
     let key = e.key;
@@ -168,6 +176,9 @@ function filterInput(e) {
                 break;
             case "decimal-point":
                 getDecimalPointInput(button);
+                break;
+            case "plusmn":
+                toggleSign();
                 break;
         }
     }
