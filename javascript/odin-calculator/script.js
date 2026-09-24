@@ -124,24 +124,9 @@ function getDecimalPointInput(input) {
     }
 }
 
-function filterInput(event) {
-    let button = event.target;
-    let key = event.key;
-
-    switch (button.className) {
-        case "operation":
-            getOperationInput(button);
-            break;
-        case "equals":
-            calculateInput();
-            break;
-        case "number":
-            getNumberInput(button);
-            break;
-        case "decimal-point":
-            getDecimalPointInput(button);
-            break;
-    }
+function filterInput(e) {
+    let button = e.target;
+    let key = e.key;
 
     if (key) {
         keyPressed = true;
@@ -165,6 +150,21 @@ function filterInput(event) {
         }
 
         keyPressed = false;
+    } else {
+        switch (button.className) {
+            case "operation":
+                getOperationInput(button);
+                break;
+            case "equals":
+                calculateInput();
+                break;
+            case "number":
+                getNumberInput(button);
+                break;
+            case "decimal-point":
+                getDecimalPointInput(button);
+                break;
+        }
     }
 }
 
@@ -198,4 +198,7 @@ for (const button of buttons) {
 clear.addEventListener("click", clearNumbers);
 allClear.addEventListener("click", allClearNumbers);
 
-document.addEventListener("keydown", filterInput);
+document.addEventListener("keydown", (e) => {
+    document.activeElement.blur();
+    filterInput(e);
+});
