@@ -72,14 +72,15 @@ function getOperationInput(input) {
         screen.textContent += input;
         previousNumber += input;
     } else {
-        operatorPressed = true;
 
         if (!previousNumber) {
+            operatorPressed = true;
             operator = keyPressed ? input : input.value;
             previousNumber = screen.textContent;
-        } else if (!nextNumber && screen.textContent == previousNumber) {
+        } else if (operatorPressed) {
             operator = keyPressed ? input : input.value;
         } else {
+            operatorPressed = true;
             if (!equalsPressed) {
                 nextNumber = screen.textContent;
                 previousNumber = operate(operator, previousNumber, nextNumber);
@@ -116,6 +117,7 @@ function getNumberInput(input) {
     }
 
     screen.textContent += keyPressed ? input : input.textContent;
+    operatorPressed = false;
 }
 
 function getDecimalPointInput(input) {
