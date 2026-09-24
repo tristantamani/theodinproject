@@ -68,21 +68,26 @@ function operate(operator, first, second) {
 }
 
 function getOperationInput(input) {
-    operatorPressed = true;
-
-    if (!previousNumber) {
-        operator = keyPressed ? input : input.value;
-        previousNumber = screen.textContent;
-    } else if (!nextNumber && screen.textContent == previousNumber) {
-        operator = keyPressed ? input : input.value;
+    if (input === "-" && operatorPressed) {
+        screen.textContent += input;
+        previousNumber += input;
     } else {
-        if (!equalsPressed) {
-            nextNumber = screen.textContent;
-            previousNumber = operate(operator, previousNumber, nextNumber);
+        operatorPressed = true;
+
+        if (!previousNumber) {
+            operator = keyPressed ? input : input.value;
+            previousNumber = screen.textContent;
+        } else if (!nextNumber && screen.textContent == previousNumber) {
+            operator = keyPressed ? input : input.value;
+        } else {
+            if (!equalsPressed) {
+                nextNumber = screen.textContent;
+                previousNumber = operate(operator, previousNumber, nextNumber);
+            }
+            operator = keyPressed ? input : input.value;
+            equalsPressed = false;
+            nextNumber = 0;
         }
-        operator = keyPressed ? input : input.value;
-        equalsPressed = false;
-        nextNumber = 0;
     }
 }
 
