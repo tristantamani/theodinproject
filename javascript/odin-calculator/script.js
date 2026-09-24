@@ -89,10 +89,10 @@ function getOperationInput(operation) {
 function calculateInput() {
     equalsPressed = true;
 
-    if (!nextNumber && !operatorPressed) {
+    if (!nextNumber && !operatorPressed && operator) {
         nextNumber = screen.textContent;
         previousNumber = operate(operator, previousNumber, nextNumber);
-    } else {
+    } else if (nextNumber) {
         previousNumber = operate(operator, previousNumber, nextNumber);
     }
 }
