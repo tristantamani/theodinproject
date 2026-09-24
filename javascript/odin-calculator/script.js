@@ -1,7 +1,9 @@
 function addNumbers(first, second) {
     let sum = +first + +second;
+    let decimalPlaceLength = sum.toString().includes(".") ?
+        sum.toString().split(".")[1].length : 0;
 
-    if (sum % 1 !== 0) {
+    if (sum % 1 !== 0 && decimalPlaceLength > 4) {
         sum = sum.toFixed(4);
     }
 
@@ -11,8 +13,10 @@ function addNumbers(first, second) {
 
 function subtractNumbers(first, second) {
     let difference = +first - +second;
+    let decimalPlaceLength = difference.toString().includes(".") ?
+        difference.toString().split(".")[1].length : 0;
 
-    if (difference % 1 !== 0) {
+    if (difference % 1 !== 0 && decimalPlaceLength > 4) {
         difference = difference.toFixed(4);
     }
 
@@ -22,8 +26,10 @@ function subtractNumbers(first, second) {
 
 function multiplyNumbers(first, second) {
     let product = +first * +second;
+    let decimalPlaceLength = product.toString().includes(".") ?
+        product.toString().split(".")[1].length : 0;
 
-    if (product % 1 !== 0) {
+    if (product % 1 !== 0 && decimalPlaceLength > 4) {
         product = product.toFixed(4);
     }
 
@@ -36,9 +42,11 @@ function divideNumbers(first, second) {
         screen.textContent = "ERROR";
     } else {
         let quotient = +first / +second;
+        let decimalPlaceLength = quotient.toString().includes(".") ?
+            quotient.toString().split(".")[1].length : 0;
 
-        if (quotient % 1 !== 0) {
-            quotient = quotient.toFixed(4)
+        if (quotient % 1 !== 0 && decimalPlaceLength > 4) {
+            quotient = quotient.toFixed(4);
         }
 
         screen.textContent = quotient;
