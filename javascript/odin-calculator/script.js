@@ -32,7 +32,6 @@ let nextNumber = 0
 
 let operatorPressed = false;
 let equalsPressed = false;
-let lastOperator = "";
 
 function operate(operator, first, second) {
     switch (operator) {
@@ -51,35 +50,16 @@ function getOperationInput(operation) {
     let button = operation
     operatorPressed = true;
 
-    if (button.value !== lastOperator) {
-        lastOperator = button.value;
-
-        if (!previousNumber) {
-            operator = button.value;
-            previousNumber = screen.textContent;
-        } else {
-            if (equalsPressed) {
-                operator = button.value;
-                equalsPressed = false;
-            } else if (!nextNumber && screen.textContent == previousNumber) {
-                operator = button.value;
-                nextNumber = 0;
-            } else {
-                nextNumber = screen.textContent;
-                previousNumber = operate(operator, previousNumber, nextNumber);
-                nextNumber = 0;
-            }
-        }
+    if (!previousNumber) {
+        operator = button.value;
+        previousNumber = screen.textContent;
+    } else if (!nextNumber && screen.textContent == previousNumber) {
+        operator = button.value;
     } else {
-        lastOperator = operator;
-        if (!nextNumber && screen.textContent == previousNumber) {
-            operator = button.value;
-            nextNumber = 0;
-        } else {
-            nextNumber = screen.textContent;
-            previousNumber = operate(operator, previousNumber, nextNumber);
-            nextNumber = 0;
-        }
+        nextNumber = screen.textContent;
+        previousNumber = operate(operator, previousNumber, nextNumber);
+        operator = button.value;
+        nextNumber = 0;
     }
 }
 
