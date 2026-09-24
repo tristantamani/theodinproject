@@ -76,13 +76,21 @@ function getOperationInput(input) {
         if (!previousNumber) {
             operatorPressed = true;
             operator = keyPressed ? input : input.value;
-            previousNumber = screen.textContent;
+            previousNumber = screen.textContent.includes("%") ?
+                parseInt(screen.textContent) / 100 :
+                screen.textContent;
+        } else if (operatorPressed) {
+            previousNumber = screen.textContent.includes("%") ?
+                parseInt(screen.textContent) / 100 :
+                screen.textContent;
         } else if (operatorPressed) {
             operator = keyPressed ? input : input.value;
         } else {
             operatorPressed = true;
             if (!equalsPressed) {
-                nextNumber = screen.textContent;
+                nextNumber = screen.textContent.includes("%") ?
+                    parseInt(screen.textContent) / 100 :
+                    screen.textContent;
                 previousNumber = operate(operator, previousNumber, nextNumber);
             }
             operator = keyPressed ? input : input.value;
@@ -96,7 +104,9 @@ function calculateInput() {
     equalsPressed = true;
 
     if (!nextNumber && !operatorPressed && operator) {
-        nextNumber = screen.textContent;
+        nextNumber = screen.textContent.includes("%") ?
+            parseInt(screen.textContent) / 100 :
+            screen.textContent;
         previousNumber = operate(operator, previousNumber, nextNumber);
     } else if (nextNumber) {
         previousNumber = operate(operator, previousNumber, nextNumber);
@@ -136,6 +146,12 @@ function toggleSign() {
         screen.textContent = screen.textContent.slice(1);
     } else {
         screen.textContent = "-" + screen.textContent.slice(0);
+    }
+}
+
+function getPercentageInput() {
+    if (!screen.textContent.includes("%")) {
+        screen.textContent = screen.textContent.slice(0) + "%";
     }
 }
 
@@ -181,6 +197,9 @@ function filterInput(e) {
                 break;
             case "plusmn":
                 toggleSign();
+                break;
+            case "special percent":
+                getPercentageInput();
                 break;
         }
     }
