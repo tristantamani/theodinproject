@@ -97,6 +97,12 @@ function getNumberInput(number) {
 
 function getDecimalPointInput(input) {
     let button = input;
+
+    if (operatorPressed) {
+        clearScreen();
+        operatorPressed = false;
+    }
+    
     if (!screen.textContent.includes(".")) {
         screen.textContent += button.textContent;
     }
