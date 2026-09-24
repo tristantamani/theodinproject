@@ -56,9 +56,12 @@ function getOperationInput(operation) {
     } else if (!nextNumber && screen.textContent == previousNumber) {
         operator = button.value;
     } else {
-        nextNumber = screen.textContent;
-        previousNumber = operate(operator, previousNumber, nextNumber);
+        if (!equalsPressed) {
+            nextNumber = screen.textContent;
+            previousNumber = operate(operator, previousNumber, nextNumber);
+        }
         operator = button.value;
+        equalsPressed = false;
         nextNumber = 0;
     }
 }
@@ -76,17 +79,20 @@ function calculateInput() {
 
 function getNumberInput(number) {
     let button = number;
+
     if (operatorPressed) {
         clearScreen();
         operatorPressed = false;
+    } else if (equalsPressed) {
+        allClearNumbers();
+        equalsPressed = false;
     }
 
     if (screen.textContent === "0") {
         screen.textContent = screen.textContent.slice(0, -1);
-        screen.textContent += button.textContent;
-    } else {
-        screen.textContent += button.textContent;
     }
+
+    screen.textContent += button.textContent;
 }
 
 function getDecimalPointInput(input) {
