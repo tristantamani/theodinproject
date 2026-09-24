@@ -1,17 +1,32 @@
 function addNumbers(first, second) {
     let sum = +first + +second;
+
+    if (sum && sum % 1 !== 0) {
+        sum = sum.toFixed(4);
+    }
+
     screen.textContent = sum;
     return sum;
 }
 
 function subtractNumbers(first, second) {
     let difference = +first - +second;
+
+    if (difference && difference % 1 !== 0) {
+        difference = difference.toFixed(4);
+    }
+
     screen.textContent = difference;
     return difference;
 }
 
 function multiplyNumbers(first, second) {
     let product = +first * +second;
+
+    if (product && product % 1 !== 0) {
+        product = product.toFixed(4);
+    }
+
     screen.textContent = product;
     return product;
 }
@@ -21,7 +36,12 @@ function divideNumbers(first, second) {
         screen.textContent = "ERROR";
     } else {
         let quotient = +first / +second;
-        screen.textContent = sum;
+
+        if (quotient && quotient % 1 !== 0) {
+            quotient = quotient.toFixed(4)
+        }
+
+        screen.textContent = quotient;
         return quotient;
     }
 }
@@ -102,7 +122,7 @@ function getDecimalPointInput(input) {
         clearScreen();
         operatorPressed = false;
     }
-    
+
     if (!screen.textContent.includes(".")) {
         screen.textContent += button.textContent;
     }
