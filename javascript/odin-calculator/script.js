@@ -1,7 +1,7 @@
 function addNumbers(first, second) {
     let sum = +first + +second;
 
-    if (sum && sum % 1 !== 0) {
+    if (sum % 1 !== 0) {
         sum = sum.toFixed(4);
     }
 
@@ -12,7 +12,7 @@ function addNumbers(first, second) {
 function subtractNumbers(first, second) {
     let difference = +first - +second;
 
-    if (difference && difference % 1 !== 0) {
+    if (difference % 1 !== 0) {
         difference = difference.toFixed(4);
     }
 
@@ -23,7 +23,7 @@ function subtractNumbers(first, second) {
 function multiplyNumbers(first, second) {
     let product = +first * +second;
 
-    if (product && product % 1 !== 0) {
+    if (product % 1 !== 0) {
         product = product.toFixed(4);
     }
 
@@ -37,7 +37,7 @@ function divideNumbers(first, second) {
     } else {
         let quotient = +first / +second;
 
-        if (quotient && quotient % 1 !== 0) {
+        if (quotient % 1 !== 0) {
             quotient = quotient.toFixed(4)
         }
 
@@ -52,6 +52,7 @@ let nextNumber = 0
 
 let operatorPressed = false;
 let equalsPressed = false;
+let keyPressed = false;
 
 function operate(operator, first, second) {
     switch (operator) {
@@ -66,21 +67,20 @@ function operate(operator, first, second) {
     };
 }
 
-function getOperationInput(operation) {
-    let button = operation
+function getOperationInput(input) {
     operatorPressed = true;
 
     if (!previousNumber) {
-        operator = button.value;
+        operator = keyPressed ? input : input.value;
         previousNumber = screen.textContent;
     } else if (!nextNumber && screen.textContent == previousNumber) {
-        operator = button.value;
+        operator = keyPressed ? input : input.value;
     } else {
         if (!equalsPressed) {
             nextNumber = screen.textContent;
             previousNumber = operate(operator, previousNumber, nextNumber);
         }
-        operator = button.value;
+        operator = keyPressed ? input : input.value;
         equalsPressed = false;
         nextNumber = 0;
     }
@@ -97,9 +97,7 @@ function calculateInput() {
     }
 }
 
-function getNumberInput(number) {
-    let button = number;
-
+function getNumberInput(input) {
     if (operatorPressed) {
         clearScreen();
         operatorPressed = false;
@@ -112,26 +110,23 @@ function getNumberInput(number) {
         screen.textContent = screen.textContent.slice(0, -1);
     }
 
-    screen.textContent += button.textContent;
+    screen.textContent += keyPressed ? input : input.textContent;
 }
 
 function getDecimalPointInput(input) {
-    let button = input;
-
     if (operatorPressed) {
         clearScreen();
         operatorPressed = false;
     }
 
     if (!screen.textContent.includes(".")) {
-        screen.textContent += button.textContent;
+        screen.textContent += keyPressed ? input : input.textContent;
     }
 }
 
 function filterInput(event) {
     let button = event.target;
     let key = event.key;
-    let operations = "+-*/";
 
     switch (button.className) {
         case "operation":
@@ -148,31 +143,28 @@ function filterInput(event) {
             break;
     }
 
-    if (Number.isInteger(+key)) {
-        if (operatorPressed) {
-            clearScreen();
-            operatorPressed = false;
+    if (key) {
+        keyPressed = true;
+
+        switch (key) {
+            case "+": case "-": case "*": case "/":
+                getOperationInput(key);
+                break;
+            case "=": case "Enter":
+                calculateInput();
+                break;
+            case ".":
+                getDecimalPointInput(key);
+                break;
+            case "Backspace":
+                clearNumbers();
+                break;
+            default:
+                if (Number.isInteger(+key)) getNumberInput(key);
+                break;
         }
 
-        if (screen.textContent === "0") {
-            screen.textContent = screen.textContent.slice(0, -1);
-            screen.textContent += key;
-        } else {
-            screen.textContent += key;
-        }
-    } else if (key === "Backspace") {
-        clearNumbers();
-    } else if (operations.includes(key)) {
-        operatorPressed = true;
-
-        if (!previousNumber) {
-            operator = key;
-            previousNumber = screen.textContent;
-        } else {
-            nextNumber = screen.textContent;
-            previousNumber = operate(operator, previousNumber, nextNumber);
-            operator = key;
-        }
+        keyPressed = false;
     }
 }
 
