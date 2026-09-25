@@ -54,14 +54,6 @@ function divideNumbers(first, second) {
     }
 }
 
-let previousNumber = 0;
-let operator = ""
-let nextNumber = 0
-
-let operatorPressed = false;
-let equalsPressed = false;
-let keyPressed = false;
-
 function operate(operator, first, second) {
     switch (operator) {
         case "+":
@@ -80,14 +72,9 @@ function getOperationInput(input) {
         screen.textContent += input;
         previousNumber += input;
     } else {
-
         if (!previousNumber) {
             operatorPressed = true;
             operator = keyPressed ? input : input.value;
-            previousNumber = screen.textContent.includes("%") ?
-                parseInt(screen.textContent) / 100 :
-                screen.textContent;
-        } else if (operatorPressed) {
             previousNumber = screen.textContent.includes("%") ?
                 parseInt(screen.textContent) / 100 :
                 screen.textContent;
@@ -134,7 +121,16 @@ function getNumberInput(input) {
         screen.textContent = screen.textContent.slice(0, -1);
     }
 
-    screen.textContent += keyPressed ? input : input.textContent;
+    if (screen.textContent.includes("%") && !screen.textContent.includes("0")) {
+        clearNumbers();
+        screen.textContent += (keyPressed ? input : input.textContent) + "%";
+    } else if (screen.textContent.includes("0") && screen.textContent.includes("%")) {
+        screen.textContent = "";
+        screen.textContent += (keyPressed ? input : input.textContent) + "%";
+    } else {
+        screen.textContent += (keyPressed ? input : input.textContent);
+    }
+
     operatorPressed = false;
 }
 
@@ -160,6 +156,12 @@ function toggleSign() {
 function getPercentageInput() {
     if (!screen.textContent.includes("%")) {
         screen.textContent = screen.textContent.slice(0) + "%";
+    }
+
+    if (operatorPressed) {
+        clearScreen();
+        screen.textContent += "%"
+        operatorPressed = false;
     }
 }
 
@@ -231,6 +233,13 @@ function clearScreen() {
     screen.textContent = "0"
 }
 
+let previousNumber = 0;
+let operator = "";
+let nextNumber = 0;
+let operatorPressed = false;
+let equalsPressed = false;
+let keyPressed = false;
+
 let screen = document.querySelector(".screen");
 let buttons = document.querySelectorAll("button");
 let clear = document.querySelector("#clear")
@@ -242,7 +251,6 @@ for (const button of buttons) {
 
 clear.addEventListener("click", clearNumbers);
 allClear.addEventListener("click", allClearNumbers);
-
 document.addEventListener("keydown", (e) => {
     document.activeElement.blur();
     filterInput(e);
