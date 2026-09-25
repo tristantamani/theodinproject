@@ -64,34 +64,31 @@ function operate(operator, first, second) {
             return multiplyNumbers(first, second);
         case "/":
             return divideNumbers(first, second);
-    };
+    }
 }
 
 function getOperationInput(input) {
-    if (input === "-" && operatorPressed) {
-        screen.textContent += input;
-        previousNumber += input;
+    if (!previousNumber) {
+        operatorPressed = true;
+        operator = keyPressed ? input : input.value;
+        previousNumber = screen.textContent.includes("%") ?
+            parseInt(screen.textContent) / 100 :
+            screen.textContent;
+    } else if (operatorPressed) {
+        operator = keyPressed ? input : input.value;
     } else {
-        if (!previousNumber) {
-            operatorPressed = true;
-            operator = keyPressed ? input : input.value;
-            previousNumber = screen.textContent.includes("%") ?
+        operatorPressed = true;
+        
+        if (!equalsPressed) {
+            nextNumber = screen.textContent.includes("%") ?
                 parseInt(screen.textContent) / 100 :
                 screen.textContent;
-        } else if (operatorPressed) {
-            operator = keyPressed ? input : input.value;
-        } else {
-            operatorPressed = true;
-            if (!equalsPressed) {
-                nextNumber = screen.textContent.includes("%") ?
-                    parseInt(screen.textContent) / 100 :
-                    screen.textContent;
-                previousNumber = operate(operator, previousNumber, nextNumber);
-            }
-            operator = keyPressed ? input : input.value;
-            equalsPressed = false;
-            nextNumber = 0;
+            previousNumber = operate(operator, previousNumber, nextNumber);
         }
+
+        operator = keyPressed ? input : input.value;
+        equalsPressed = false;
+        nextNumber = 0;
     }
 }
 
@@ -160,7 +157,7 @@ function getPercentageInput() {
 
     if (operatorPressed) {
         clearScreen();
-        screen.textContent += "%"
+        screen.textContent += "%";
         operatorPressed = false;
     }
 }
@@ -184,6 +181,9 @@ function filterInput(e) {
                 break;
             case "Backspace":
                 clearNumbers();
+                break;
+            case "%":
+                getPercentageInput();
                 break;
             default:
                 if (Number.isInteger(+key)) getNumberInput(key);
@@ -230,20 +230,21 @@ function clearNumbers() {
 }
 
 function clearScreen() {
-    screen.textContent = "0"
+    screen.textContent = "0";
 }
 
 let previousNumber = 0;
 let operator = "";
 let nextNumber = 0;
+
 let operatorPressed = false;
 let equalsPressed = false;
 let keyPressed = false;
 
 let screen = document.querySelector(".screen");
 let buttons = document.querySelectorAll("button");
-let clear = document.querySelector("#clear")
-let allClear = document.querySelector("#all-clear")
+let clear = document.querySelector("#clear");
+let allClear = document.querySelector("#all-clear");
 
 for (const button of buttons) {
     button.addEventListener("click", filterInput);
