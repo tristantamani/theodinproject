@@ -18,16 +18,28 @@ body {
     grid-template-rows: 1fr 1fr 1fr 2fr;
     align-items: center;
     gap: 64px;
+    padding: 16px;
+}
+
+.sidebar .icon {
+    justify-self: center;
+}
+
+.title-nav .icon {
+    width: 48px;
+    height: 48px;
 }
 
 .sidebar-title {
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: 800;
+    align-self: center;
 }
 
 .sidebar-item {
     font-size: 1.5rem;
     font-weight: 800;
+    align-self: center;
 }
 
 .title-nav,
