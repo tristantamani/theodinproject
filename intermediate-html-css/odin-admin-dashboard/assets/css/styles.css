@@ -135,3 +135,62 @@ body {
     text-align: center;
     border-radius: 32px;
 }
+
+.main-content {
+    background-color: #e3e9f0;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    padding: 30px 24px;
+    gap: 32px;
+}
+
+.projects {
+    display: grid;
+    grid-template: 1rem repeat(auto-fit, 1fr) / repeat(auto-fit, 1fr);
+    gap: 28px;
+}
+
+.caption {
+    grid-column: 1 / 3;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.card {
+    height: 200px;
+    background-color: #fff;
+    border-left: 10px solid #f0b524;
+    border-radius: 10px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 20%);
+    padding: 32px 28px;
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.card-description {
+    font-size: 1rem;
+    color: #808080;
+    margin-top: 8px;
+}
+
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: end;
+}
+
+.card-actions img {
+    height: 28px;
+    width: 28px;
+}
+
+.card-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
