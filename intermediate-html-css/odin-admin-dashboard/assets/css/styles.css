@@ -29,6 +29,7 @@ hr {
 
 .sidebar .icon {
     justify-self: center;
+    filter: brightness(0) invert(1);
 }
 
 .title-nav .icon {
