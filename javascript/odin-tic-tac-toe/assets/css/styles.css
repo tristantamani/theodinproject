@@ -1,0 +1,45 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.board {
+    display: grid;
+    height: 500px;
+    width: 500px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    border: 1px solid black;
+    gap: 2px;
+    padding: 2px;
+    background-color: rebeccapurple;
+}
+
+.cell {
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 3rem;
+    border: 1px solid white;
+    background: rebeccapurple;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background-color: rgb(169, 83, 255);
+}
+
+.reset {
+    background-color: rebeccapurple;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 32px;
+    cursor: pointer;
+}
