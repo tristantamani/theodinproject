@@ -1,0 +1,279 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+hr {
+    color: #808080;
+    opacity: 0.4;
+}
+
+.container {
+    background-color: #1293d5;
+    display: grid;
+    grid-template: 1fr 5fr / 1fr 4fr;
+}
+
+.sidebar {
+    height: 100vh;
+    background-color: #1293d5;
+    color: #fff;
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr 2fr;
+    align-items: center;
+    gap: 64px;
+    padding: 16px;
+}
+
+.sidebar .icon {
+    justify-self: center;
+    filter: brightness(0) invert(1);
+}
+
+.title-nav .icon {
+    width: 48px;
+    height: 48px;
+}
+
+.sidebar-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    align-self: center;
+}
+
+.sidebar-item {
+    font-size: 1.5rem;
+    font-weight: 800;
+    align-self: center;
+}
+
+.title-nav,
+.main-nav,
+.sub-nav {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    gap: 15px;
+}
+
+.main-nav {
+    grid-row: 2;
+}
+
+.sub-nav {
+    grid-row: 3;
+}
+
+.header {
+    background-color: #fff;
+    display: grid;
+    grid-template: repeat(2, 1fr) / 1fr;
+    padding: 16px 32px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 10%);
+}
+
+.header-top {
+    display: grid;
+    grid-template-columns: 1fr 65% repeat(2, 1fr) 2fr;
+    justify-items: center;
+}
+
+.icon {
+    width: 32px;
+}
+
+.search-bar {
+    background-color: lightgray;
+    height: 32px;
+    width: 85%;
+    border-radius: 32px;
+    justify-self: start;
+}
+
+.top-avatar img,
+.bottom-avatar img {
+    border-radius: 50%;
+}
+
+.top-avatar img {
+    width: 48px;
+    height: 48px;
+}
+
+.bottom-avatar img {
+    width: 80px;
+    height: 80px;
+}
+
+.profile-name {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.header-bottom {
+    display: grid;
+    grid-template-columns: 1fr 4fr repeat(3, 1fr);
+    place-items: center;
+}
+
+.bottom-text {
+    font-weight: 800;
+    justify-self: start;
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+
+    & .greeting {
+        font-size: 1rem;
+    }
+
+    & .display-name {
+        font-size: 1.5rem;
+    }
+}
+
+.button {
+    background-color: #1293d5;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: 12px;
+    height: 20px;
+    width: 80px;
+    text-align: center;
+    border-radius: 32px;
+}
+
+.main-content {
+    background-color: #e3e9f0;
+    display: grid;
+    grid-template: 2rem 1fr / 3fr 1.25fr;
+    padding: 30px 30px 40px 24px;
+    gap: 0 32px;
+}
+
+.projects {
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(2, 1fr);
+    gap: 28px;
+}
+
+.projects-caption {
+    grid-row: 1;
+    align-self: end;
+    padding: 12px 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.caption {
+    grid-column: 1 / 3;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.card {
+    height: 200px;
+    background-color: #fff;
+    border-left: 10px solid #f0b524;
+    border-radius: 10px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 20%);
+    padding: 32px 28px;
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.card-description {
+    font-size: 1rem;
+    color: #808080;
+    margin-top: 8px;
+}
+
+.card-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: end;
+}
+
+.card-actions img {
+    height: 28px;
+    width: 28px;
+}
+
+.card-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.side-content {
+    grid-row: 1;
+    grid-column: 2;
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.announcements,
+.trending {
+    display: grid;
+    grid-template: 1rem 1fr / 1fr;
+    gap: 16px;
+}
+
+.announcement-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 20%);
+    padding: 28px;
+    display: grid;
+    grid-template-rows: 1fr 5% 1fr 5% 1fr;
+    align-items: center;
+}
+
+.announcement-info {
+    padding: 8px;
+}
+
+.announcement-title {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.announcement-description {
+    font-size: 0.8rem;
+    color: #808080;
+    margin-top: 4px;
+}
+
+.trending-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 20%);
+    padding: 24px;
+    display: grid;
+    grid-template: repeat(4, 1fr) / 1fr 3fr;
+    gap: 8px;
+    align-items: center;
+}
+
+.trending-icon img {
+    width: 48px;
+    height: 48px;
+    border-radius: 100%;
+}
+
+.trending-text {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+}
+
+.trending-title {
+    font-size: 0.8rem;
+    color: #808080;
+}
